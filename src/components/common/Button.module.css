@@ -1,0 +1,22 @@
+.btn {
+  /* Sizing */
+  width: 100%;
+  padding: 0.85rem 1rem;
+
+  /* Font */
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+
+  /* Style */
+  background-color: #007bff; /* Primary button color */
+  border: none;
+  border-radius: 8px;
+
+  /* Interaction */
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn_primary {
+}

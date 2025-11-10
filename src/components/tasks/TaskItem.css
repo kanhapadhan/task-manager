@@ -1,0 +1,230 @@
+/* Base styles and variables */
+:root {
+  --color-primary: #1e70ff;
+  --color-success: #10b981;
+  --color-high: #ef4444;
+  --color-medium: #f59e0b;
+  --color-low: #10b981;
+  --color-border: #e5e7eb;
+  --color-text-dark: #1f2937;
+  --color-text-medium: #4b5563;
+  --shadow-normal:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-hover:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --font-family: "Inter", sans-serif;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: #f9fafb;
+  padding: 1rem;
+  margin: 0;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  margin-bottom: 0.25rem;
+}
+
+header p {
+  color: var(--color-text-medium);
+  margin-bottom: 2rem;
+}
+
+/* --- TASK ITEM STYLES --- */
+
+.task-item {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: var(--shadow-normal);
+  transition: all 0.3s ease-in-out;
+  border-left: 5px solid var(--color-primary); /* Default border color */
+}
+
+.task-item:hover:not(.completed) {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Completed State */
+.task-item.completed {
+  background-color: #f3f4f6;
+  border-left-color: var(--color-success);
+  opacity: 0.7;
+}
+
+/* Header (Checkbox and Title) */
+.task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.task-status {
+  display: flex;
+  align-items: center;
+  flex-grow: 1; /* Allows title to take available space */
+  min-width: 0;
+}
+
+.task-status input[type="checkbox"] {
+  margin-right: 0.75rem;
+  height: 1.25rem;
+  width: 1.25rem;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.task-title {
+  font-size: 1.125rem; /* text-lg */
+  font-weight: 600; /* font-semibold */
+  color: var(--color-text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: var(--color-text-medium);
+}
+
+/* Metadata (Priority and Due Date) */
+.task-metadata {
+  display: flex;
+  flex-direction: column; /* Stacked on mobile */
+  gap: 0.75rem;
+  font-size: 0.875rem; /* text-sm */
+  margin-bottom: 0.75rem;
+}
+
+.priority,
+.due-date {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.priority svg,
+.due-date svg {
+  margin-right: 0.25rem;
+  width: 14px;
+  height: 14px;
+}
+
+/* Priority Colors */
+.priority.high {
+  color: var(--color-high);
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+}
+.priority.medium {
+  color: var(--color-medium);
+  background-color: #fef3c7;
+  border: 1px solid #fde68a;
+}
+.priority.low {
+  color: var(--color-low);
+  background-color: #d1fae5;
+  border: 1px solid #a7f3d0;
+}
+.priority {
+  padding: 2px 8px;
+  border-radius: 9999px; /* rounded-full */
+  font-size: 0.75rem; /* text-xs */
+  width: fit-content;
+}
+
+/* Due Date Overdue Style */
+.due-date.overdue {
+  color: var(--color-high);
+  font-weight: 600;
+}
+
+.task-item:not(.completed) .due-date.overdue svg {
+  color: var(--color-high);
+}
+
+/* Description */
+.task-desc {
+  font-size: 0.875rem;
+  color: var(--color-text-medium);
+  margin-top: 0.5rem;
+  padding-left: 0.5rem;
+  border-left: 2px solid #bfdbfe;
+}
+
+.task-item.completed .task-desc {
+  border-left-color: #d1d5db;
+}
+
+/* Action Button */
+.action-button {
+  border: none;
+  background: none;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  color: var(--color-text-medium);
+  transition: all 0.2s;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-button:hover {
+  color: var(--color-high);
+  background-color: #fee2e2;
+}
+
+/* Completion Badge */
+.completion-badge {
+  display: none;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+.task-item.completed .completion-badge {
+  display: flex;
+}
+
+.completion-badge span {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-success);
+  background-color: #d1fae5;
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+.completion-badge svg {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+}
+
+/* Tablet/Desktop adjustments (min-width: 640px) */
+@media (min-width: 640px) {
+  .task-metadata {
+    flex-direction: row; /* Row on larger screens */
+    justify-content: space-between;
+    align-items: center;
+  }
+}

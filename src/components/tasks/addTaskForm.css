@@ -1,0 +1,140 @@
+/* --- Global Box Sizing --- */
+/* Makes layout calculations more predictable */
+* {
+  box-sizing: border-box;
+}
+
+/* --- 1. The Modal Overlay (Backdrop) --- */
+/* This is the dark background behind the modal */
+
+.modal-overlay {
+  /* Display */
+  position: fixed; /* Sits on top of all other content */
+  top: 0;
+  left: 0;
+  width: 100vw; /* Full viewport width */
+  height: 100vh; /* Full viewport height */
+  
+  /* Centering */
+  display: none;
+  justify-content: center;
+  align-items: center;
+
+  /* Style */
+  background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black */
+  
+  /* Positioning */
+  z-index: 1000; /* Sits above everything else */
+  
+  /* Padding for small screens */
+  padding: 1rem;
+}
+
+.modal-opened {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- 2. The Modal Content (The Form) --- */
+/* This is the white box holding your form */
+.modal-content {
+  /* Sizing */
+  width: 100%;
+  max-width: 450px; /* Adjust max-width as needed */
+
+  /* Style */
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+  /* Layout for form elements */
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; /* Space between form elements */
+}
+
+/* --- 3. Form Element Styling --- */
+
+/* Form Title (h2) */
+.modal-content h2 {
+  margin: 0 0 0.5rem 0; /* Reset margin, add a little space below */
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #222;
+  text-align: center;
+}
+
+/* Generic Input & Select Styling */
+/* Targets the inputs and select from your JSX */
+.modal-content input[type="text"],
+.modal-content input[type="date"],
+.modal-content select {
+  /* Sizing */
+  width: 100%;
+  padding: 0.85rem 1rem;
+  
+  /* Font */
+  font-size: 1rem;
+  font-family: inherit; /* Use the same font as the rest of the page */
+  
+  /* Style */
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  background-color: #fdfdfd;
+
+  /* Transitions for focus */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Placeholder text style */
+.modal-content input::placeholder {
+  color: #999;
+}
+
+/* Focus State for Inputs/Select */
+.modal-content input[type="text"]:focus,
+.modal-content input[type="date"]:focus,
+.modal-content select:focus {
+  outline: none; /* Remove default browser outline */
+  border-color: #007bff; /* Highlight with a blue border */
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15); /* Soft outer glow */
+}
+
+/* Specific fix for select appearance on some browsers */
+.modal-content select {
+  appearance: none; /* Remove default dropdown arrow */
+  /* Add a custom arrow */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1em;
+  padding-right: 2.5rem; /* Make space for the custom arrow */
+}
+
+/* Submit Button */
+.modal-content button[type="submit"] {
+  /* Sizing */
+  width: 100%;
+  padding: 0.85rem 1rem;
+  
+  /* Font */
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  
+  /* Style */
+  background-color: #007bff; /* Primary button color */
+  border: none;
+  border-radius: 8px;
+  
+  /* Interaction */
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Button Hover State */
+.modal-content button[type="submit"]:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+}
